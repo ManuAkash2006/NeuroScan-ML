@@ -1,170 +1,360 @@
-# NeuroScan — AI EEG Seizure Detection
+# 🧠 NeuroScan – EEG Seizure Detection & Migraine Classification
 
-A Flask web application that detects seizure activity in EEG recordings
-from the **CHB-MIT Scalp EEG Database**. Upload a `.edf` file and the app
-preprocesses the signal, extracts statistical and spectral features,
-runs a Random Forest classifier, detects epileptiform spikes, and
-visualizes everything in a clean medical-style dashboard.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
+![Scikit Learn](https://img.shields.io/badge/Scikit_Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Google Colab](https://img.shields.io/badge/Google_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Machine Learning](https://img.shields.io/badge/Machine_Learning-02569B?style=for-the-badge)
 
-![NeuroScan dashboard](https://via.placeholder.com/900x400?text=NeuroScan+Dashboard)
+## 📌 Project Overview
 
----
+NeuroScan is a machine learning-based neurological analysis project that explores EEG seizure detection and migraine classification using signal processing, supervised learning and interactive data visualization.
 
-## Features
+The project consists of two independent implementations:
 
-- **File upload** for CHB-MIT `.edf` recordings (drag & drop)
-- **Signal preprocessing**: bandpass filter (0.5–40 Hz), z-score
-  normalization, 5-second windowing
-- **Feature extraction**: mean, variance, energy, entropy, plus delta /
-  theta / alpha / beta / gamma band powers
-- **Random Forest classifier** trained at startup on synthetic
-  CHB-like windows
-- **Seizure probability score** with animated progress bar
-- **Per-window analysis** — flags abnormal time ranges
-  (e.g. *"Abnormal activity detected between 30s–45s"*)
-- **Frequency band visualization** (Chart.js bar chart)
-- **Epileptiform spike detection** on the raw waveform with rate-per-minute
-- **Interpretation text** explaining what drove the prediction
-- **Animated alert box** — green for normal, pulsing red for seizure
-- **Login system** with session-based auth (demo accounts included)
-- **Multi-page UI**: Home, About, ML Insights — fully responsive
+- An EEG seizure detection web application developed using Flask.
+- A migraine classification model developed using Python and Google Colab.
 
----
+The project demonstrates the application of machine learning techniques to neurological data analysis.
 
-## Tech stack
+## 🎯 Project Objectives
 
-- **Backend**: Python 3.11, Flask
-- **Signal processing**: NumPy, SciPy, MNE, pyEDFlib
-- **ML**: scikit-learn (Random Forest)
-- **Frontend**: HTML, CSS, vanilla JavaScript, Chart.js
-- **Storage**: in-memory only — no external database
+- Analyze and preprocess EEG recordings.
+- Extract statistical and spectral features from EEG signals.
+- Explore seizure activity classification using Random Forest.
+- Classify migraine types based on symptom-related features.
+- Compare supervised machine learning algorithms.
+- Visualize predictions and model insights through an interactive interface.
 
----
+## 🔬 Module 1: EEG Seizure Detection
 
-## Project layout
+The EEG seizure detection module is a Flask-based web application that processes EEG recordings in European Data Format (.edf).
 
+### Key Features
+
+- EEG file upload with drag-and-drop support
+- EEG signal preprocessing
+- Butterworth bandpass filtering (0.5–40 Hz)
+- Z-score normalization
+- Five-second signal segmentation
+- Statistical and spectral feature extraction
+- Random Forest-based classification
+- Abnormal signal segment identification
+- EEG spike detection
+- Frequency band visualization
+- Feature importance analysis
+- Interactive dashboard
+- Session-based demo authentication
+
+### EEG Frequency Bands
+
+| Frequency Band | Frequency Range |
+|----------------|-----------------|
+| Delta | 0.5–4 Hz |
+| Theta | 4–8 Hz |
+| Alpha | 8–13 Hz |
+| Beta | 13–30 Hz |
+| Gamma | Above 30 Hz |
+
+### Feature Extraction
+
+The EEG processing module extracts features such as:
+
+- Mean
+- Variance
+- Signal energy
+- Root Mean Square (RMS)
+- Entropy
+- Frequency band powers
+
+These features are used as inputs to the Random Forest classifier.
+
+### EEG Processing Workflow
+
+```text
+         EEG Recording (.edf)
+                  |
+                  v
+         Signal Preprocessing
+                  |
+                  v
+        Filtering & Normalization
+                  |
+                  v
+          Signal Segmentation
+                  |
+                  v
+          Feature Extraction
+                  |
+                  v
+        Random Forest Classifier
+                  |
+                  v
+         Classification Results
+                  |
+                  v
+        Interactive Web Dashboard
 ```
-flask_app/
-├── app.py                    # Flask routes, auth, prediction endpoint
-├── modules/
-│   ├── eeg_processing.py     # Loading, filtering, segmentation
-│   ├── features.py           # Feature extraction (stats + band powers)
-│   ├── model.py              # Random Forest training / prediction
-│   └── spike_detection.py    # MAD-based spike detector
-├── templates/
-│   ├── _base.html            # Shared layout (navbar, footer)
-│   ├── login.html            # Login page
-│   ├── index.html            # Home — upload + results
-│   ├── about.html            # Project description
-│   └── ml_insights.html      # Model details + metrics
-├── static/
-│   ├── style.css             # Full stylesheet
-│   └── script.js             # Frontend logic + Chart.js charts
-└── uploads/                  # Temporary upload directory (auto-cleaned)
+
+### Model Training
+
+The EEG classification module uses a Random Forest classifier trained on synthetic EEG-like signal windows.
+
+The application supports EDF recordings such as those available through the CHB-MIT Scalp EEG Database.
+
+The current implementation is an experimental baseline and has not been clinically validated using independent patient-level testing.
+
+## 🧪 Module 2: Migraine Classification
+
+The migraine classification module is implemented in a Google Colab notebook using supervised machine learning algorithms.
+
+The model analyzes symptom-related features to classify different migraine types.
+
+### Machine Learning Models
+
+| Algorithm | Purpose |
+|-----------|---------|
+| Decision Tree | Classification using decision-based rules |
+| Random Forest | Ensemble-based classification and feature importance analysis |
+
+### Data Preprocessing
+
+- Dataset loading using Pandas
+- Missing-value handling using median imputation
+- Target label encoding
+- Feature standardization using StandardScaler
+- Stratified training and testing split
+
+### Training Configuration
+
+| Parameter | Value |
+|-----------|-------|
+| Training data | 80% |
+| Testing data | 20% |
+| Random state | 42 |
+| Random Forest estimators | 100 |
+| Classification type | Multiclass classification |
+
+### Model Evaluation
+
+The notebook evaluates model performance using:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion matrix
+- Classification report
+- Feature importance
+
+### Migraine Classification Workflow
+
+```text
+          Migraine Dataset
+                  |
+                  v
+          Data Preprocessing
+                  |
+                  v
+          Feature Standardization
+                  |
+                  v
+           Train-Test Split
+                  |
+         +--------+--------+
+         |                 |
+         v                 v
+    Decision Tree     Random Forest
+         |                 |
+         +--------+--------+
+                  |
+                  v
+          Model Evaluation
+                  |
+                  v
+       Migraine Type Classification
 ```
 
----
+## 🏗️ Overall Project Architecture
 
-## Run locally
+```text
+                 NeuroScan
+                     |
+          +----------+----------+
+          |                     |
+          v                     v
+   EEG Seizure Detection   Migraine Classification
+          |                     |
+    Signal Processing       Data Preprocessing
+          |                     |
+    Feature Extraction      Feature Scaling
+          |                     |
+    Random Forest          Decision Tree / RF
+          |                     |
+    Flask Dashboard         Colab Notebook
+          |                     |
+    EEG Analysis            Model Evaluation
+```
 
-### 1. Prerequisites
+Both modules are independent implementations within the same project repository.
 
-- Python **3.11** (3.10+ should also work)
-- `pip` and `venv`
+## 🛠️ Technology Stack
 
-### 2. Clone and enter the project
+| Category | Technologies |
+|----------|-------------|
+| Programming Language | Python |
+| Machine Learning | Scikit-learn |
+| Algorithms | Random Forest, Decision Tree |
+| Data Processing | Pandas, NumPy |
+| Signal Processing | SciPy, MNE, pyEDFlib |
+| Backend | Flask |
+| Frontend | HTML, CSS, JavaScript |
+| Visualization | Matplotlib, Seaborn, Chart.js |
+| Development Environment | Google Colab |
+| EEG File Format | EDF |
+| Migraine Dataset Format | CSV |
+
+## 📂 Project Structure
+
+```text
+NeuroScan-ML/
+|
+|-- flask_app/
+|   |-- app.py
+|   |
+|   |-- modules/
+|   |   |-- eeg_processing.py
+|   |   |-- features.py
+|   |   |-- model.py
+|   |   |-- spike_detection.py
+|   |
+|   |-- templates/
+|   |-- static/
+|   |-- uploads/
+|
+|-- Migraine Classification Notebook (.ipynb)
+|-- pyproject.toml
+|-- README.md
+```
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.11 or a compatible newer version
+- pip
+- Git
+- Google Colab for notebook execution
+
+### 1. Install Dependencies
 
 ```bash
-git clone <your-repo-url> neuroscan
-cd neuroscan
+pip install flask numpy scipy scikit-learn mne pyedflib pandas matplotlib seaborn
 ```
 
-### 3. Create a virtual environment
+### 2. Run the EEG Web Application
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate          # Linux / macOS
-# .venv\Scripts\activate           # Windows PowerShell
-```
-
-### 4. Install dependencies
-
-```bash
-pip install --upgrade pip
-pip install flask numpy scipy scikit-learn mne pyEDFlib
-```
-
-### 5. Run the Flask app
+Open a terminal in the project directory.
 
 ```bash
 cd flask_app
-PORT=5000 python app.py
+python app.py
 ```
 
-The app will:
+Open the following address in your browser:
 
-1. Train the Random Forest on synthetic data at startup (a few seconds)
-2. Start serving on `http://localhost:5000`
+```text
+http://localhost:5000
+```
 
-### 6. Open the app
+The application trains its demonstration classifier during startup.
 
-Visit **<http://localhost:5000>** in your browser.
+Use the application's local demo login and upload a suitable EDF recording to explore the signal analysis dashboard.
 
-You'll be redirected to the login page. Use one of the demo accounts:
+### 3. Run the Migraine Classification Notebook
 
-| Username | Password   |
-|----------|-----------|
-| `admin`  | `admin`   |
-| `demo`   | `demo123` |
+1. Open Google Colab.
+2. Upload the migraine classification notebook from this repository.
+3. Upload the required migraine symptom classification CSV dataset.
+4. Update the dataset filename in the notebook if necessary.
+5. Execute the notebook cells sequentially.
+6. Review the classification results and visualizations.
 
-### 7. Upload an EEG file
+## 📊 Dataset Information
 
-Download a sample `.edf` file from the
-[CHB-MIT database on PhysioNet](https://physionet.org/content/chbmit/1.0.0/)
-(for example `chb01_03.edf`) and drag it into the upload area.
+### EEG Dataset
 
----
+The application supports EEG recordings from the CHB-MIT Scalp EEG Database.
 
-## Configuration
+Dataset reference:
 
-Optional environment variables:
+[CHB-MIT Scalp EEG Database – PhysioNet](https://physionet.org/content/chbmit/1.0.0/)
 
-| Variable         | Default        | Description                          |
-|------------------|---------------|--------------------------------------|
-| `PORT`           | `5000`        | Port the Flask server binds to       |
-| `SESSION_SECRET` | `dev-secret…` | Secret key for Flask session cookies |
+The current EEG classifier is trained using synthetic EEG-like data rather than a validated clinical training pipeline.
 
-For production, **always** set `SESSION_SECRET` to a long random string.
+### Migraine Dataset
 
----
+The migraine classification notebook requires a CSV dataset containing symptom-related features and migraine type labels.
 
-## How it works
+The original dataset must be supplied separately to reproduce the notebook experiments.
 
-1. **Upload** — `.edf` file is saved temporarily to `flask_app/uploads/`.
-2. **Preprocess** — MNE loads the file, a 4th-order Butterworth bandpass
-   (0.5–40 Hz) is applied, channels are z-score normalized, and the
-   signal is split into 5-second windows.
-3. **Feature extraction** — each window is summarized with statistical
-   (mean, variance, energy, entropy, RMS) and spectral (delta, theta,
-   alpha, beta, gamma band powers) features.
-4. **Classification** — a Random Forest predicts the seizure probability
-   for every window. Per-window probabilities are aggregated to an
-   overall verdict.
-5. **Spike detection** — a robust MAD threshold is applied to the
-   first-channel waveform to flag epileptiform sharp transients.
-6. **Render** — results, probability progress bar, abnormal time
-   ranges, frequency band chart, spike count, waveform with spike
-   markers, and feature importance are returned as JSON and drawn with
-   Chart.js.
+## 📈 Visualizations
 
-The uploaded file is deleted from disk immediately after processing —
-nothing is persisted between requests.
+The project includes visualization techniques such as:
 
----
+- EEG waveform visualization
+- Frequency band power charts
+- EEG spike markers
+- Classification probability visualization
+- Confusion matrix heatmaps
+- Migraine class distribution
+- Age distribution analysis
+- Random Forest feature importance
 
-## Disclaimer
+## 🌍 Potential Applications
 
-NeuroScan is a **demonstration / educational project** built around a
-classical ML baseline. It is **not** a medical device, has not been
-clinically validated, and must not be used for diagnosis or treatment
-decisions.
+- Biomedical signal processing research
+- Neurological data analysis
+- EEG signal classification experiments
+- Healthcare-oriented machine learning research
+- Educational decision-support prototypes
+
+## 🔮 Future Enhancements
+
+- Training on labeled clinical EEG datasets
+- Patient-independent model validation
+- Deep learning-based EEG classification
+- Improved migraine classification evaluation
+- Real-time EEG monitoring
+- Integration of both modules into a unified dashboard
+- Improved authentication and application security
+
+## 📚 Learning Outcomes
+
+This project demonstrates practical experience in:
+
+- Supervised machine learning
+- Biomedical signal processing
+- Statistical and spectral feature extraction
+- Multiclass classification
+- Model evaluation and comparison
+- Data visualization
+- Flask web application development
+- Machine learning model integration
+
+## 👨‍💻 Author
+
+**Pulikonda Manu Akash**
+
+GitHub: [ManuAkash2006](https://github.com/ManuAkash2006)
+
+## ⚠️ Disclaimer
+
+NeuroScan is an educational and experimental machine learning project.
+
+It is not a clinically validated medical device and must not be used for medical diagnosis, treatment decisions or emergency seizure monitoring.
+
+## 📌 Project Status
+
+Academic machine learning and biomedical signal processing prototype.
